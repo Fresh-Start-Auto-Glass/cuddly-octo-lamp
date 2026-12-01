@@ -37,7 +37,6 @@ Needs Node 18 or newer.
 - Deploys: Netlify builds from the `main` branch (`npm run build`, publishes `_site`). Each production deploy uses Netlify credits, so batch changes and preview locally first.
 - Quote form: Netlify Forms (form name `quote`), with an email notification set in the Netlify dashboard.
 - Analytics: GA4 ID in `src/_data/site.js`; loads on the live domain only. Events: `generate_lead` (thank-you page) and `call_click` (phone links).
-- Launch offer bar: `launchOffer` in `src/_data/site.js`. It shows "Opening November 8" before that date and "Now open" after, and disappears after the end date, so redeploy on those dates.
 
 ## Regenerating logos
 
