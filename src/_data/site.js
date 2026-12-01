@@ -20,24 +20,6 @@ export default {
   hoursLines: ["Mon to Fri: 8 AM to 6 PM", "Saturday: 8 AM to 2 PM", "Sunday: By appointment"],
   hoursConfirmed: true,
 
-  // Launch offer banner (top of every page) + FAQ terms. Hidden automatically on any build after `ends`.
-  // Out-of-pocket jobs only. Never tie it to filing a claim or to reviews.
-  launchOffer: {
-    enabled: true,
-    ends: "2026-11-30",
-    // Before `opens` the bar says "Opening November 8"; builds on or after that date say "Now open".
-    // The site is static, so redeploy on Nov 8 to flip it.
-    opens: "2026-11-08",
-    get headline() {
-      const open = new Date() >= new Date(this.opens + "T00:00:00-06:00");
-      return (open ? "Now open: " : "Opening November 8: ") + "our first 50 customers get a $25 Amazon gift card.";
-    },
-    terms: "Out-of-pocket (non-insurance) jobs only. Gift card is emailed after the job is completed and paid in full. One per customer. Ends November 30, 2026, or after 50 customers, whichever comes first.",
-  },
-  get showLaunchOffer() {
-    return this.launchOffer.enabled && new Date() <= new Date(this.launchOffer.ends + "T23:59:59-06:00");
-  },
-
   // Google Analytics 4 (Measurement ID). Loads only on the live domain, never on localhost or Netlify previews.
   gaId: "G-85HQ70Z167",
   liveHosts: ["freshstartautoglass.com", "www.freshstartautoglass.com"],
