@@ -88,7 +88,7 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
   <div class="wrap">
   <div class="tech-strip-inner">
     {%- if tech.photo %}
-    <img class="tech-strip-photo" src="/assets/img/{{ tech.stripPhoto or tech.photo }}" width="200" height="200" loading="lazy" decoding="async" alt="{{ tech.photoAlt }}">
+    <img class="tech-strip-photo" src="/assets/img/{{ tech.stripPhoto or tech.photo }}" width="200" height="200" loading="lazy" decoding="async" alt="{{ tech.stripPhotoAlt or tech.photoAlt }}">
     {%- endif %}
     <p>Every job is done by {{ tech.name }}, a technician with {{ tech.years }} years in auto glass.</p>
     <a class="text-link" href="/about/#technician">Meet {{ tech.name }}</a>
