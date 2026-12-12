@@ -63,7 +63,12 @@ metaDescription: "Call [PHONE] or request a free quote for mobile windshield rep
           <div class="field field-full">
             <label for="f-vin">VIN <span class="optional">(optional)</span></label>
             <input id="f-vin" name="vin" type="text" maxlength="17" pattern="[A-HJ-NPR-Za-hj-npr-z0-9]{17}" title="17 letters and numbers (no I, O, or Q)" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="f-vin-hint">
-            <span class="hint" id="f-vin-hint">Helps us find the exact glass for your vehicle. It's the 17-character number at the bottom of the windshield on the driver's side, or on your insurance card or registration.</span>
+            <span class="hint" id="f-vin-hint">So we order the exact glass for your vehicle, including any camera or sensors. It's the 17-character number at the bottom corner of the windshield on the driver's side. It's also on the driver's door sticker and your insurance card.</span>
+          </div>
+          <div class="field field-full">
+            <label for="f-plate">No VIN handy? License plate and state <span class="optional">(optional)</span></label>
+            <input id="f-plate" name="plate" type="text" maxlength="20" placeholder="For example, ABC1234 TX" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-describedby="f-plate-hint">
+            <span class="hint" id="f-plate-hint">We can look up your VIN from your plate. Without either one, we may need to follow up to confirm your glass before we can give you an exact price.</span>
           </div>
           <div class="field">
             <label for="f-service">Service needed</label>
