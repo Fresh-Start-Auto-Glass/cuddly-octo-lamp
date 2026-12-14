@@ -5,6 +5,8 @@ export default {
   legalName: "Fresh Start Auto Glass LLC",
   url: "https://freshstartautoglass.com",
   email: "info@freshstartautoglass.com",
+  // Omega EDI's customer FAQ for Klarna (the option inside the OmegaPay payment link). Omega recommends linking it.
+  klarnaFaqUrl: "https://help.omegaedi.com/en/articles/12524816-klarna-pay-over-time-pay-in-4-customer-faq",
 
   // Business phone line. Set to null to fall back to the placeholder and drop it from the schema.
   phone: "(972) 482-0224",
