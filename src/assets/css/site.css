@@ -386,6 +386,30 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .tech-strip-photo { width: 4rem; height: 4rem; border-radius: 50%; object-fit: cover; }
 .tech-strip p { font-size: 1.15rem; font-weight: 600; color: var(--charcoal); flex: 1 1 20rem; }
 
+/* Pay over time (Klarna) */
+.pay-over-time { padding-block: 0 var(--section); scroll-margin-top: 6rem; }
+.pay-inner {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+  background: var(--mist); border-top: 4px solid var(--accent); border-radius: var(--radius); padding: clamp(1.5rem, 4vw, 2.75rem);
+}
+.pay-brand { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+.pay-brand .pay-kicker { margin-bottom: 0; }
+/* Official Klarna badge (x.klarnacdn.net). Use as-is: no recoloring, stretching, or effects; keep clear space around it. */
+.klarna-badge { display: block; width: 5.6rem; height: auto; flex: none; }
+.dt-badge { display: flex; align-items: center; gap: 0.6rem; }
+.klarna-badge-sm { width: 3.9rem; }
+.pay-kicker { font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 0.5rem; }
+.pay-copy p:not(.pay-kicker) { color: var(--muted); margin-block: 1rem 1.5rem; max-width: 32rem; }
+.pay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+.pay-points { display: grid; gap: 1rem; }
+.pay-points li { position: relative; padding: 1rem 1rem 1rem 3.25rem; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); color: var(--muted); }
+.pay-points li::before {
+  content: ""; position: absolute; left: 1rem; top: 1.15rem; width: 1.35rem; height: 1.35rem; border-radius: 50%;
+  background: var(--blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 80% no-repeat;
+}
+.pay-points strong { display: block; color: var(--charcoal); font-size: 1.05rem; margin-bottom: 0.15rem; }
+.pay-fine { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
+
 /* Phone quick-action bar (only on small screens) */
 .mobile-actions { display: none; }
 @media (max-width: 700px) {
@@ -405,7 +429,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   /* Text runs nearly full width here, so the gradient holds the dark stop longer and the glare moves to the edge. */
   :root { --blue-gradient: linear-gradient(100deg, #0054F7 0%, #0054F7 85%, #0075DC 100%); }
   .windshield { --glare: 84%; }
-  .hero-grid, .adas-grid, .area-grid, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
+  .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
   .point-list { grid-template-columns: 1fr; }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

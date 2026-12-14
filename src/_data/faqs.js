@@ -31,9 +31,9 @@ export default [
     a: "It depends on your vehicle's year, make, and model, the type of glass, and whether ADAS calibration is required. That's why we give free, upfront quotes with no surprises. Call or request a quote online and we'll give you a clear price before any work begins.",
   },
   {
-    // Klarna is offered inside the OmegaPay payment link. Keep this generic: no rates, payment counts, or amounts.
+    // Klarna is offered inside the OmegaPay payment link. Only state what Omega's Klarna customer FAQ says (site.klarnaFaqUrl): Pay in 4, no interest if paid on time, soft check. No rates or amounts.
     q: "Do you offer financing?",
-    a: "Yes. When you pay, you can choose Klarna to split the cost over time, subject to approval. It's an option right in the secure payment link we send you, so there's nothing to set up ahead of time.",
+    a: "Yes, through Klarna. When you pay with the secure payment link we send you, choose Klarna to split the total into 4 interest-free payments: the first at checkout, then one every two weeks. Klarna runs a quick soft check that doesn't affect your credit score, and approval is up to Klarna. There's nothing to apply for ahead of time. Late fees may apply if a payment is missed.",
   },
   {
     q: "Is mobile service more expensive than a shop?",
