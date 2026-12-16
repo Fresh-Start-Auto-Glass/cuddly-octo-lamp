@@ -57,7 +57,8 @@ body {
   background: var(--white);
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--blue); text-underline-offset: 0.18em; }
+/* Underline sits below descenders (g, p, q, y) so it never touches them. */
+a { color: var(--blue); text-underline-offset: 0.3em; text-decoration-skip-ink: auto; }
 a:hover { color: var(--blue-dark); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
