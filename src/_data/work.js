@@ -25,7 +25,7 @@ export default [
   { vehicle: "Ram 1500", glass: "Door glass", slug: "ram-1500-door-glass",
     note: "Driver's door window replaced.",
     beforeAlt: "Open driver's door of a teal Ram 1500 with the window glass missing", afterAlt: "The same door with new window glass installed" },
-  { vehicle: "SUV", glass: "Windshield", slug: "suv-windshield",
-    note: "A long crack across the windshield, replaced with new glass.",
-    beforeAlt: "Close-up of a long crack across an SUV windshield", afterAlt: "The same white SUV with a new windshield" },
+  { vehicle: "SUV", glass: "Windshield crack repair", slug: "suv-crack-repair",
+    note: "A long crack repaired, not replaced. Not every crack can be fixed, but many can, so ask us before you pay for a new windshield.",
+    beforeAlt: "Close-up of a long crack across an SUV windshield", afterAlt: "The same white SUV after the windshield crack was repaired" },
 ];
