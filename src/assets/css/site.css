@@ -99,8 +99,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Header */
-/* Brand-blue gradient line under the header separates it from the black hero. */
-.site-header { position: sticky; top: 0; z-index: 50; background: var(--black); border-bottom: 3px solid var(--blue); border-image: var(--blue-gradient) 1; }
+.site-header { position: sticky; top: 0; z-index: 50; background: var(--black); border-bottom: 1px solid rgba(196,201,206,0.18); }
 .site-header :focus-visible { outline-color: var(--white); }
 .header-row { display: flex; align-items: center; gap: 1.5rem; min-height: 4.75rem; }
 .brand img { width: 200px; }
