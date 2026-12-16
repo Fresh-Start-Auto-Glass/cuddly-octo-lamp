@@ -62,6 +62,6 @@ export default [
   },
   {
     q: "What areas do you serve?",
-    a: "We serve the whole Dallas-Fort Worth metro from our base in Little Elm and Oak Point, including Frisco, McKinney, Plano, Denton, Lewisville, Dallas, Irving, Fort Worth, Arlington, Garland, and many more. A trip fee may apply if you're more than about an hour's drive from Lewisville. We'll include it in your free quote. Not sure if you're in range? Call [PHONE] and ask.",
+    a: "We serve the whole Dallas-Fort Worth metro from our base in Little Elm and Oak Point, including Frisco, McKinney, Plano, Denton, Lewisville, Dallas, Irving, Fort Worth, Arlington, Garland, and many more. A trip fee may apply if you're more than about an hour's drive from Little Elm. We'll include it in your free quote. Not sure if you're in range? Call [PHONE] and ask.",
   },
 ];

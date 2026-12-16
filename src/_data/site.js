@@ -39,9 +39,9 @@ export default {
 
   // Priority cities with their own landing pages live in cities.js.
 
-  // Trip-fee rule (Louis, Dec 2026): anything within about an hour of Lewisville is regular service;
+  // Trip-fee rule (Louis, Dec 2026): anything within about an hour of Little Elm is regular service;
   // farther than that, a trip fee may apply. No amount is shown on the site.
-  tripFeeNote: "A trip fee may apply if you're more than about an hour's drive from Lewisville. We'll include it in your free quote.",
+  tripFeeNote: "A trip fee may apply if you're more than about an hour's drive from Little Elm. We'll include it in your free quote.",
 
   serviceArea: [
     { group: "Our home base", cities: ["Little Elm", "Oak Point"] },
