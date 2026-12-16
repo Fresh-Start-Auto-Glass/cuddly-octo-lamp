@@ -250,7 +250,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1rem clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
 .row:last-child { border-bottom: 0; }
 .row h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
-.row-body { display: grid; gap: 1rem; max-width: 42rem; }
+.row-body { display: grid; gap: 1rem; max-width: 42rem; align-content: start; }
 .row-body p { color: var(--muted); }
 .row-body .btn { justify-self: start; margin-top: 0.5rem; }
 .row-dark { background: var(--charcoal); border-radius: var(--radius); padding-inline: clamp(1.25rem, 4vw, 3rem); border-bottom: 0; margin-block: 1rem; }
@@ -259,6 +259,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .row-dark .why-list { margin: 0; grid-template-columns: 1fr; }
 .row-dark .why-list li { color: var(--silver); }
 .row-dark .why-list strong { color: var(--white); }
+.row-head { display: grid; gap: 1.5rem; align-content: start; }
+.row-photo { margin: 0; max-width: 23.75rem; }
+.row-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.row-photo figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
 
 .jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 .jump-links a { padding: 0.45rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--charcoal); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
@@ -327,6 +331,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .form-submit { grid-column: 1 / -1; display: grid; gap: 0.75rem; margin-top: 0.5rem; }
 .form-submit .btn { justify-self: start; }
 .form-note { font-size: 0.875rem; color: var(--muted); }
+.check-group { border: 0; margin: 0; padding: 0; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+.check-group legend { font-weight: 600; font-size: 0.975rem; padding: 0; margin-bottom: 0.35rem; }
+.field.check-group label { font-weight: 500; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.check-group input[type="checkbox"] { width: 1.15rem; height: 1.15rem; padding: 0; margin: 0; accent-color: var(--blue); flex: none; }
+.commercial-card { max-width: 52rem; margin-bottom: var(--section); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* City pages */
@@ -441,7 +450,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 @media (max-width: 600px) {
   .brand img { width: 170px; }
   .header-row { min-height: 4.25rem; }
-  .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid { grid-template-columns: 1fr; }
+  .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid, .check-group { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
   .lede { font-size: 1.0625rem; }

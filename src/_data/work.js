@@ -1,9 +1,13 @@
 // Before and after photos for the "Our work" page and the home page teaser.
 // Images live in src/assets/img/work/ as <slug>-before-600.webp, -before-1200.webp, -after-600.webp, -after-1200.webp.
 // They were cropped square, stripped of location data, and had license plates blurred.
-// These jobs were done by our technician before Fresh Start Auto Glass opened, so the copy presents them as his work.
+// Most of these jobs were done by our technician before Fresh Start Auto Glass opened, so the copy presents them as his work.
+// The BMW X1 (Dec 2026) is a Fresh Start job. Keep captions free of dates or job counts.
 // featured: true puts the pair in the home page teaser (keep it to 3).
 export default [
+  { vehicle: "BMW X1", glass: "Windshield and ADAS calibration", slug: "bmw-x1-windshield",
+    note: "New windshield installed and the front camera calibrated in the same visit.",
+    beforeAlt: "Technician setting a new windshield into a white BMW X1 with the old glass removed", afterAlt: "The same BMW X1 with its new windshield installed" },
   { vehicle: "Honda Accord", glass: "Rear glass", slug: "honda-accord-rear-glass", featured: true,
     note: "A hail storm shattered the rear glass and covered the trunk in glass and leaves.",
     beforeAlt: "Silver Honda Accord with its rear glass shattered by hail", afterAlt: "The same Honda Accord with new rear glass installed" },
