@@ -166,11 +166,13 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .photo-strip img { display: block; width: 100%; height: clamp(9rem, 20vw, 17rem); object-fit: cover; }
 .hero-photos h1 { max-width: none; font-size: clamp(2rem, 1.2rem + 3vw, 3.35rem); text-wrap: balance; }
 .hero-photos .lede { margin-top: 0.85rem; max-width: 40rem; }
+.hero-photos .hero-kicker { margin-bottom: 0.5rem; }
 .hero-photos .actions { margin-top: 1.5rem; }
-.highlights { background: var(--blue-gradient); color: var(--white); padding-block: clamp(1.25rem, 3vw, 1.75rem); }
+/* Light silver band so it doesn't compete with the blue quote button. */
+.highlights { background: var(--mist); color: var(--charcoal); border-bottom: 1px solid var(--line); padding-block: clamp(1.25rem, 3vw, 1.75rem); }
 .highlight-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; }
-.highlight-list li { display: grid; align-content: start; font-size: 0.95rem; line-height: 1.35; padding-left: 0.85rem; border-left: 3px solid rgba(255,255,255,0.55); }
-.highlight-list strong { font-size: 1.1rem; font-weight: 800; }
+.highlight-list li { display: grid; align-content: start; font-size: 0.95rem; line-height: 1.35; color: var(--muted); padding-left: 0.85rem; border-left: 3px solid var(--blue); }
+.highlight-list strong { font-size: 1.1rem; font-weight: 800; color: var(--charcoal); }
 
 /* Intro */
 .intro { padding-block: var(--section); }
