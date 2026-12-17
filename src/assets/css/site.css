@@ -169,9 +169,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-photos .hero-kicker { margin-bottom: 0.5rem; }
 .hero-photos .actions { margin-top: 1.5rem; }
 .hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
-.highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid rgba(196,201,206,0.22); border-radius: 14px; background: rgba(255,255,255,0.04); }
-.highlight-list li { display: grid; align-content: start; font-size: 1rem; line-height: 1.35; color: var(--silver); padding-left: 0.9rem; border-left: 3px solid var(--blue); }
-.highlight-list strong { font-size: clamp(1rem, 0.7rem + 0.5vw, 1.15rem); font-weight: 800; color: var(--white); white-space: nowrap; }
+.highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: 14px; background: var(--mist); }
+.highlight-list li { display: grid; align-content: start; gap: 0.4rem; font-size: 0.95rem; line-height: 1.4; color: var(--muted); padding-left: 0.9rem; border-left: 3px solid var(--blue); }
+.highlight-list strong { font-size: clamp(1.15rem, 0.8rem + 0.6vw, 1.35rem); line-height: 1.15; font-weight: 800; color: var(--charcoal); }
 
 /* Intro */
 .intro { padding-block: var(--section); }
@@ -479,7 +479,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .photo-strip li:nth-child(n+4) { display: none; }
   .photo-strip img { height: 8.5rem; }
   .hero-photos .lede { font-size: 1.05rem; }
-  .highlight-list strong { font-size: 1rem; }
+  .highlight-list strong { font-size: 1.1rem; }
+  .highlight-list li { font-size: 0.9rem; }
   .brand img { width: 170px; }
   .header-row { min-height: 4.25rem; }
   .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid, .check-group { grid-template-columns: 1fr; }
