@@ -5,32 +5,39 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
 ---
 {% from "macros.njk" import workPair %}
 
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-kicker">Mobile auto glass, done right, right where you are</p>
-      <h1>Mobile Windshield Repair &amp; Replacement in Dallas-Fort Worth</h1>
-      <p class="lede">Windshield repair, windshield replacement, and in-house ADAS calibration across the Dallas-Fort Worth metro. We come to your home, your work, or the roadside, so you never lose a day to a cracked windshield.</p>
-      <div class="actions">
-        <a class="btn btn-primary btn-lg" href="/contact/#quote">Get a free quote</a>
-        <a class="btn btn-outline btn-lg" href="{{ site.phoneHref }}">Call {{ site.phoneLabel }}</a>
-      </div>
-    </div>
+<section class="hero hero-photos">
+  {# Photo strip: JD on real Fresh Start jobs (Dec 2026 screenshots; swap in JD's full-res originals when we get them). #}
+  <ul class="photo-strip" aria-label="Our technician at work">
+    {%- for p in [
+      { file: "jd-setting-glass", alt: "Technician setting a new windshield with suction cups" },
+      { file: "jd-calibrating-camera", alt: "Technician adjusting a windshield camera from inside a vehicle" },
+      { file: "jd-at-customer-car", alt: "Technician working on a customer's SUV with the Fresh Start work truck behind him" },
+      { file: "jd-shirt-logo", alt: "Technician in a Fresh Start Auto Glass shirt working on a white SUV" }
+    ] %}
+    <li><img src="/assets/img/strip/{{ p.file }}-480.webp"
+             srcset="/assets/img/strip/{{ p.file }}-480.webp 480w, /assets/img/strip/{{ p.file }}-960.webp 960w"
+             sizes="(max-width: 600px) 34vw, 25vw" width="480" height="360"{% if loop.index > 2 %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async" alt="{{ p.alt }}"></li>
+    {%- endfor %}
+  </ul>
 
-    <div class="hero-side">
-      <img class="hero-logo" src="/assets/img/logo-01-primary-640.webp"
-           srcset="/assets/img/logo-01-primary-640.webp 640w, /assets/img/logo-01-primary-1200.webp 1200w"
-           sizes="(max-width: 900px) 90vw, 480px" width="640" height="277" alt="" fetchpriority="high">
-    <div class="windshield" role="presentation">
-      <ul class="windshield-list">
-        <li><strong>We come to you</strong> Home, work, or roadside</li>
-        <li><strong>Calibration in-house</strong> Glass and ADAS in one visit</li>
-        <li><strong>Same or next day</strong> In most cases</li>
-        <li><strong>Free quotes</strong> Insurance or out of pocket</li>
-      </ul>
-    </div>
+  <div class="wrap hero-copy">
+    <h1>Windshield Repair &amp; Replacement in DFW</h1>
+    <p class="lede">Mobile auto glass with in-house ADAS calibration. We come to your home or work, usually same or next day.</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href="/contact/#quote">Get a free quote</a>
+      <a class="btn btn-outline btn-lg" href="{{ site.phoneHref }}">Call {{ site.phoneLabel }}</a>
     </div>
   </div>
+</section>
+
+{# Services banner: the four highlights, full width in brand blue. #}
+<section class="highlights" aria-label="Why Fresh Start">
+  <ul class="wrap highlight-list">
+    <li><strong>We come to you</strong> Home, work, or roadside</li>
+    <li><strong>In-house calibration</strong> Glass and ADAS in one visit</li>
+    <li><strong>Same or next day</strong> In most cases</li>
+    <li><strong>Free quotes</strong> Insurance or out of pocket</li>
+  </ul>
 </section>
 
 <section class="intro">
