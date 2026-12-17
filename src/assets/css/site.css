@@ -260,6 +260,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page-header { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); }
 .page-header h1 { max-width: 20ch; text-wrap: balance; }
 .page-header .lede { max-width: 44rem; }
+/* Page header with a photo on the right (desktop); the photo goes under the text, short and wide, on phones. */
+.page-header-photo .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+.page-header-img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
 
 /* Two-column rows: heading on the left, content on the right */
 .rows { padding-block: clamp(1rem, 3vw, 2rem) var(--section); }
@@ -466,6 +469,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .highlight-list { grid-template-columns: 1fr 1fr; margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
   .highlight-list li { color: var(--muted); }
   .highlight-list strong { color: var(--charcoal); }
+  .page-header-photo .wrap { grid-template-columns: 1fr; gap: 1.75rem; }
+  .page-header-img { aspect-ratio: 16 / 9; }
   .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
   .point-list { grid-template-columns: 1fr; }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }

@@ -1,11 +1,20 @@
 {# Reusable page pieces. Import with: {% from "macros.njk" import pageHeader, closingCta %} #}
 
-{% macro pageHeader(title, intro) %}
-<section class="page-header">
+{# photo (optional): { src: "/assets/img/strip/name", alt: "..." }, using name-480.webp and name-960.webp (4:3). #}
+{% macro pageHeader(title, intro, photo) %}
+<section class="page-header{% if photo %} page-header-photo{% endif %}">
   <div class="wrap">
-    <h1>{{ title }}</h1>
-    {%- if intro %}
-    <p class="lede">{{ intro | safe }}</p>
+    <div class="page-header-copy">
+      <h1>{{ title }}</h1>
+      {%- if intro %}
+      <p class="lede">{{ intro | safe }}</p>
+      {%- endif %}
+    </div>
+    {%- if photo %}
+    <img class="page-header-img" src="{{ photo.src }}-960.webp"
+         srcset="{{ photo.src }}-480.webp 480w, {{ photo.src }}-960.webp 960w"
+         sizes="(max-width: 900px) 100vw, 480px" width="960" height="720" fetchpriority="high" decoding="async"
+         alt="{{ photo.alt }}">
     {%- endif %}
   </div>
 </section>
