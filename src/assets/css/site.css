@@ -463,7 +463,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero-photos { padding-bottom: 0; }
   .hero-body { grid-template-columns: 1fr; gap: 0; }
   .highlight-list strong br { display: inline; }
-  .highlight-list { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
+  .highlight-list { grid-template-columns: 1fr 1fr; margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
   .highlight-list li { color: var(--muted); }
   .highlight-list strong { color: var(--charcoal); }
   .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
