@@ -30,7 +30,7 @@
     {%- elif photo %}
     <img class="page-header-img" src="{{ photo.src }}-960.webp"
          srcset="{{ photo.src }}-480.webp 480w, {{ photo.src }}-960.webp 960w"
-         sizes="(max-width: 900px) 100vw, 480px" width="960" height="720" fetchpriority="high" decoding="async"{% if photo.focus %} style="--focus: {{ photo.focus }}; --focus-phone: {{ photo.focusPhone or photo.focus }}"{% endif %}
+         sizes="(max-width: 900px) 100vw, 46vw" width="960" height="720" fetchpriority="high" decoding="async"{% if photo.focus %} style="--focus: {{ photo.focus }}; --focus-phone: {{ photo.focusPhone or photo.focus }}"{% endif %}
          alt="{{ photo.alt }}">
     {%- endif %}
   </div>

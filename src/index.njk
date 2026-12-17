@@ -16,7 +16,7 @@ metaDescription: "Mobile auto glass across DFW: windshield repair and replacemen
     ] %}
     <li><img src="/assets/img/strip/{{ p.file }}-480.webp"
              srcset="/assets/img/strip/{{ p.file }}-480.webp 480w, /assets/img/strip/{{ p.file }}-960.webp 960w"
-             sizes="(max-width: 600px) 34vw, 25vw" width="480" height="360"{% if loop.index > 2 %} loading="lazy"{% else %} fetchpriority="high"{% endif %} decoding="async" alt="{{ p.alt }}"></li>
+             sizes="(max-width: 600px) 34vw, 25vw" width="480" height="360"{% if loop.index > 3 %} loading="lazy"{% elif loop.index <= 2 %} fetchpriority="high"{% endif %} decoding="async" alt="{{ p.alt }}"></li>
     {%- endfor %}
   </ul>
 
