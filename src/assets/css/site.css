@@ -168,11 +168,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-photos .lede { margin-top: 0.85rem; max-width: 40rem; }
 .hero-photos .hero-kicker { margin-bottom: 0.5rem; }
 .hero-photos .actions { margin-top: 1.5rem; }
-/* Light silver band so it doesn't compete with the blue quote button. */
-.highlights { background: var(--mist); color: var(--charcoal); border-bottom: 1px solid var(--line); padding-block: clamp(1.25rem, 3vw, 1.75rem); }
-.highlight-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem 1.5rem; }
-.highlight-list li { display: grid; align-content: start; font-size: 0.95rem; line-height: 1.35; color: var(--muted); padding-left: 0.85rem; border-left: 3px solid var(--blue); }
-.highlight-list strong { font-size: 1.1rem; font-weight: 800; color: var(--charcoal); }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.25rem; padding: clamp(1.25rem, 2.5vw, 2rem); border: 1px solid rgba(196,201,206,0.22); border-radius: 14px; background: rgba(255,255,255,0.04); }
+.highlight-list li { display: grid; align-content: start; font-size: 1rem; line-height: 1.35; color: var(--silver); padding-left: 0.9rem; border-left: 3px solid var(--blue); }
+.highlight-list strong { font-size: clamp(1rem, 0.7rem + 0.5vw, 1.15rem); font-weight: 800; color: var(--white); white-space: nowrap; }
 
 /* Intro */
 .intro { padding-block: var(--section); }
@@ -459,7 +458,12 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   /* Text runs nearly full width here, so the gradient holds the dark stop longer and the glare moves to the edge. */
   :root { --blue-gradient: linear-gradient(100deg, #0054F7 0%, #0054F7 85%, #0075DC 100%); }
   .windshield { --glare: 84%; }
-  .highlight-list { grid-template-columns: 1fr 1fr; }
+  /* Callouts drop below the copy as a full-width light band. */
+  .hero-photos { padding-bottom: 0; }
+  .hero-body { grid-template-columns: 1fr; gap: 0; }
+  .highlight-list { margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
+  .highlight-list li { color: var(--muted); }
+  .highlight-list strong { color: var(--charcoal); }
   .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
   .point-list { grid-template-columns: 1fr; }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -470,12 +474,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tech-photo { max-width: 26rem; }
 }
 @media (max-width: 600px) {
-  /* Phone: 3 photos in the strip and highlights 2 x 2, so the first screen shows photos, heading and the blue banner. */
+  /* Phone: 3 photos in the strip and callouts 2 x 2, so the first screen shows photos, heading and callouts. */
   .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
   .photo-strip li:nth-child(n+4) { display: none; }
   .photo-strip img { height: 8.5rem; }
   .hero-photos .lede { font-size: 1.05rem; }
-  .highlight-list { grid-template-columns: 1fr 1fr; }
   .highlight-list strong { font-size: 1rem; }
   .brand img { width: 170px; }
   .header-row { min-height: 4.25rem; }
