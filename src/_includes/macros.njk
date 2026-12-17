@@ -1,7 +1,8 @@
 {# Reusable page pieces. Import with: {% from "macros.njk" import pageHeader, closingCta %} #}
 
 {# photo (optional): { src: "/assets/img/name", alt: "...", focus: "60% 90%", focusPhone: "50% 40%" (optional focus points) },
-   using name-480.webp and name-960.webp (4:3, cropped to fill). #}
+   using name-480.webp and name-960.webp (4:3, cropped to fill).
+   Or a before/after pair from Our Work: { pair: "<work slug>", beforeAlt: "...", afterAlt: "..." }. #}
 {% macro pageHeader(title, intro, photo) %}
 <section class="page-header{% if photo %} page-header-photo{% endif %}">
   <div class="wrap">
@@ -11,7 +12,22 @@
       <p class="lede">{{ intro | safe }}</p>
       {%- endif %}
     </div>
-    {%- if photo %}
+    {%- if photo and photo.pair %}
+    <div class="page-header-img page-header-pair">
+      <div class="shot">
+        <img src="/assets/img/work/{{ photo.pair }}-before-600.webp"
+             srcset="/assets/img/work/{{ photo.pair }}-before-600.webp 600w, /assets/img/work/{{ photo.pair }}-before-1200.webp 1200w"
+             sizes="(max-width: 900px) 50vw, 24vw" width="600" height="600" fetchpriority="high" decoding="async" alt="Before: {{ photo.beforeAlt }}">
+        <span class="shot-tag">Before</span>
+      </div>
+      <div class="shot">
+        <img src="/assets/img/work/{{ photo.pair }}-after-600.webp"
+             srcset="/assets/img/work/{{ photo.pair }}-after-600.webp 600w, /assets/img/work/{{ photo.pair }}-after-1200.webp 1200w"
+             sizes="(max-width: 900px) 50vw, 24vw" width="600" height="600" decoding="async" alt="After: {{ photo.afterAlt }}">
+        <span class="shot-tag shot-tag-after">After</span>
+      </div>
+    </div>
+    {%- elif photo %}
     <img class="page-header-img" src="{{ photo.src }}-960.webp"
          srcset="{{ photo.src }}-480.webp 480w, {{ photo.src }}-960.webp 960w"
          sizes="(max-width: 900px) 100vw, 480px" width="960" height="720" fetchpriority="high" decoding="async"{% if photo.focus %} style="--focus: {{ photo.focus }}; --focus-phone: {{ photo.focusPhone or photo.focus }}"{% endif %}

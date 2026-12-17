@@ -264,6 +264,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page-header-photo { position: relative; overflow: hidden; }
 .page-header-photo .page-header-copy { max-width: 52%; padding-right: clamp(1.5rem, 3vw, 3rem); }
 .page-header-img { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; height: 100%; object-fit: cover; object-position: var(--focus, 60% 30%); }
+.page-header-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--charcoal); }
+.page-header-pair .shot { aspect-ratio: auto; height: 100%; min-height: 0; }
+.page-header-pair .shot-tag { left: 0.75rem; top: 0.75rem; }
 
 /* Two-column rows: heading on the left, content on the right */
 .rows { padding-block: clamp(1rem, 3vw, 2rem) var(--section); }
