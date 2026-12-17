@@ -181,7 +181,7 @@ export default [
       ],
       areas: "We cover Allen ZIP codes 75002 and 75013. From Little Elm we're usually about 30 minutes away.",
       faqs: [
-        { q: "Is there a trip fee for Allen?", a: "No. Allen is in our regular service area. Nearby Wylie and Murphy are in our extended service area, where a trip fee may apply. We'll include it in your free quote." },
+        { q: "Is there a trip fee for Allen?", a: "No. Allen is in our regular service area, and so are nearby Wylie and Murphy." },
         { q: "How long does a windshield replacement take?", a: "A typical windshield replacement takes about 60 to 90 minutes, plus time for calibration if your vehicle needs it. We'll give you a realistic estimate when you book." },
       ],
     },

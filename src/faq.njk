@@ -13,7 +13,19 @@ metaDescription: "Answers to common questions about mobile windshield replacemen
   {%- for f in faqs %}
   <section class="faq-item" aria-labelledby="faq-{{ loop.index }}">
     <h2 id="faq-{{ loop.index }}">{{ f.q }}</h2>
-    <p>{{ f.a | replace("[PHONE]", site.phoneLabel) }}</p>
+    <div class="faq-answer">
+      <p>{{ f.a | replace("[PHONE]", site.phoneLabel) }}</p>
+      {%- if f.bullets %}
+      <ul class="faq-bullets">
+        {%- for b in f.bullets %}
+        <li><strong>{{ b.label }}</strong> {{ b.text }}</li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+      {%- if f.after %}
+      <p>{{ f.after }}</p>
+      {%- endif %}
+    </div>
   </section>
   {%- endfor %}
 </div>

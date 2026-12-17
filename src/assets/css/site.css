@@ -57,7 +57,8 @@ body {
   background: var(--white);
 }
 img { max-width: 100%; height: auto; display: block; }
-a { color: var(--blue); text-underline-offset: 0.18em; }
+/* Underline sits below descenders (g, p, q, y) so it never touches them. */
+a { color: var(--blue); text-underline-offset: 0.3em; text-decoration-skip-ink: auto; }
 a:hover { color: var(--blue-dark); }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
@@ -131,8 +132,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero h1, .page-header h1 { color: var(--white); }
 .hero .lede, .page-header .lede { color: var(--silver); }
 .hero :focus-visible, .page-header :focus-visible { outline-color: var(--white); }
-.hero .btn-outline { border-color: rgba(255,255,255,0.85); color: var(--white); }
-.hero .btn-outline:hover { background: rgba(255,255,255,0.12); color: var(--white); }
+/* Outline buttons on black (hero and the phone menu) */
+.hero .btn-outline, .mobile-menu .btn-outline { border-color: rgba(255,255,255,0.85); color: var(--white); }
+.hero .btn-outline:hover, .mobile-menu .btn-outline:hover { background: rgba(255,255,255,0.12); color: var(--white); }
 .hero-side { display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); }
 .hero-logo { width: 100%; max-width: 30rem; margin-inline: auto; }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
@@ -158,6 +160,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .windshield-list { display: grid; gap: 1.1rem; }
 .windshield-list li { display: grid; font-size: 1rem; line-height: 1.35; color: var(--white); padding-left: 0.9rem; border-left: 3px solid rgba(255,255,255,0.55); }
 .windshield-list strong { font-size: 1.2rem; font-weight: 800; color: var(--white); }
+
+/* Home hero with photo strip (Dec 2026 redesign) */
+.hero-photos { padding-block: 0 clamp(2rem, 5vw, 3.5rem); }
+.photo-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; margin: 0 0 clamp(1.75rem, 4vw, 2.75rem); padding: 0; list-style: none; }
+.photo-strip img { display: block; width: 100%; height: clamp(9rem, 20vw, 17rem); object-fit: cover; }
+.hero-photos h1 { max-width: none; font-size: clamp(2rem, 1.2rem + 3vw, 3.35rem); text-wrap: balance; }
+.hero-photos .lede { margin-top: 0.85rem; max-width: 40rem; }
+.hero-photos .hero-kicker { margin-bottom: 0.5rem; }
+.hero-photos .actions { margin-top: 1.5rem; }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.highlight-list { display: grid; grid-template-columns: 1fr; gap: 1.35rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: 14px; background: var(--mist); }
+.highlight-list li { display: grid; align-content: start; gap: 0.4rem; font-size: 0.95rem; line-height: 1.4; color: var(--muted); padding-left: 0.9rem; border-left: 3px solid var(--blue); }
+.highlight-list strong { font-size: clamp(1.15rem, 0.8rem + 0.6vw, 1.3rem); line-height: 1.15; font-weight: 800; color: var(--charcoal); }
+.highlight-list strong br { display: none; }  /* one-line titles in the desktop column */
 
 /* Intro */
 .intro { padding-block: var(--section); }
@@ -244,13 +260,20 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .page-header { padding-block: clamp(2.5rem, 6vw, 4.5rem) clamp(2.5rem, 5vw, 3.5rem); }
 .page-header h1 { max-width: 20ch; text-wrap: balance; }
 .page-header .lede { max-width: 44rem; }
+/* Page header with a photo filling its right side, edge to edge (desktop); full width under the text on phones. */
+.page-header-photo { position: relative; overflow: hidden; }
+.page-header-photo .page-header-copy { max-width: 52%; padding-right: clamp(1.5rem, 3vw, 3rem); }
+.page-header-img { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; height: 100%; object-fit: cover; object-position: var(--focus, 60% 30%); }
+.page-header-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--charcoal); }
+.page-header-pair .shot { aspect-ratio: auto; height: 100%; min-height: 0; }
+.page-header-pair .shot-tag { left: 0.75rem; top: 0.75rem; }
 
 /* Two-column rows: heading on the left, content on the right */
 .rows { padding-block: clamp(1rem, 3vw, 2rem) var(--section); }
 .row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 1rem clamp(2rem, 5vw, 4rem); padding-block: clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
 .row:last-child { border-bottom: 0; }
 .row h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.85rem); }
-.row-body { display: grid; gap: 1rem; max-width: 42rem; }
+.row-body { display: grid; gap: 1rem; max-width: 42rem; align-content: start; }
 .row-body p { color: var(--muted); }
 .row-body .btn { justify-self: start; margin-top: 0.5rem; }
 .row-dark { background: var(--charcoal); border-radius: var(--radius); padding-inline: clamp(1.25rem, 4vw, 3rem); border-bottom: 0; margin-block: 1rem; }
@@ -259,6 +282,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .row-dark .why-list { margin: 0; grid-template-columns: 1fr; }
 .row-dark .why-list li { color: var(--silver); }
 .row-dark .why-list strong { color: var(--white); }
+.row-head { display: grid; gap: 1.5rem; align-content: start; }
+.row-photo { margin: 0; max-width: 23.75rem; }
+.row-photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
+.row-photo figcaption { margin-top: 0.5rem; font-size: 0.875rem; color: var(--muted); }
 
 .jump-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
 .jump-links a { padding: 0.45rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; color: var(--charcoal); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
@@ -284,6 +311,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .faq-item { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 0.75rem clamp(2rem, 5vw, 4rem); padding-block: 1.75rem; border-bottom: 1px solid var(--line); }
 .faq-item h2 { font-size: 1.2rem; line-height: 1.3; }
 .faq-item p { color: var(--muted); max-width: 40rem; }
+.faq-answer { display: grid; gap: 0.75rem; max-width: 40rem; }
+.faq-bullets { display: grid; gap: 0.5rem; margin: 0; padding-left: 1.25rem; list-style: disc; color: var(--muted); }
+.faq-bullets li::marker { color: var(--blue); }
+.faq-bullets strong { color: var(--charcoal); font-weight: 600; }
 
 /* About */
 .prose { padding-block: clamp(2rem, 4vw, 3rem) var(--section); }
@@ -327,6 +358,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .form-submit { grid-column: 1 / -1; display: grid; gap: 0.75rem; margin-top: 0.5rem; }
 .form-submit .btn { justify-self: start; }
 .form-note { font-size: 0.875rem; color: var(--muted); }
+.check-group { border: 0; margin: 0; padding: 0; min-width: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+.check-group legend { font-weight: 600; font-size: 0.975rem; padding: 0; margin-bottom: 0.35rem; }
+.field.check-group label { font-weight: 500; display: flex; align-items: center; gap: 0.6rem; cursor: pointer; }
+.check-group input[type="checkbox"] { width: 1.15rem; height: 1.15rem; padding: 0; margin: 0; accent-color: var(--blue); flex: none; }
+.commercial-card { max-width: 52rem; margin-bottom: var(--section); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* City pages */
@@ -413,14 +449,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Phone quick-action bar (only on small screens) */
 .mobile-actions { display: none; }
 @media (max-width: 700px) {
+  /* Floating phone number / Free quote bar, pinned to the bottom on phones. */
   .mobile-actions {
-    display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
     background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
     box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
   }
-  .mobile-actions .btn { width: 100%; }
+  .mobile-actions .btn { width: 100%; padding-inline: 0.5rem; white-space: nowrap; }
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
 
@@ -429,6 +466,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   /* Text runs nearly full width here, so the gradient holds the dark stop longer and the glare moves to the edge. */
   :root { --blue-gradient: linear-gradient(100deg, #0054F7 0%, #0054F7 85%, #0075DC 100%); }
   .windshield { --glare: 84%; }
+  /* Callouts drop below the copy as a full-width light band. */
+  .hero-photos { padding-bottom: 0; }
+  .hero-body { grid-template-columns: 1fr; gap: 0; }
+  .highlight-list strong br { display: inline; }
+  .highlight-list { grid-template-columns: 1fr 1fr; margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
+  .highlight-list li { color: var(--muted); }
+  .highlight-list strong { color: var(--charcoal); }
+  /* Phones: the photo sits on top, edge to edge, above the headline. */
+  .page-header-photo { padding-top: 0; }
+  .page-header-photo .wrap { display: flex; flex-direction: column; }
+  .page-header-photo .page-header-copy { max-width: none; padding-right: 0; }
+  .page-header-img { position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-position: var(--focus-phone, 50% 80%); order: -1; margin: 0 calc(-1 * var(--gutter)) 2rem; }
   .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
   .point-list { grid-template-columns: 1fr; }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -439,11 +488,22 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tech-photo { max-width: 26rem; }
 }
 @media (max-width: 600px) {
+  /* Phone: 3 photos in the strip and callouts 2 x 2, so the first screen shows photos, heading and callouts. */
+  .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
+  .photo-strip li:nth-child(n+4) { display: none; }
+  .photo-strip img { height: 8.5rem; }
+  .hero-photos .lede { font-size: 1.05rem; }
+  .highlight-list strong { font-size: 1.1rem; }
+  .highlight-list li { font-size: 0.9rem; }
   .brand img { width: 170px; }
   .header-row { min-height: 4.25rem; }
-  .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid { grid-template-columns: 1fr; }
+  .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid, .check-group { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
+  /* Home hero: Free quote and the phone number side by side; they stack on very narrow phones. */
+  .hero-photos .actions { margin-top: 1.25rem; gap: 0.6rem; }
+  .hero-photos .actions .btn { width: auto; flex: 1 1 auto; padding-inline: 0.6rem; }
+  .hide-phone { display: none; }
   .lede { font-size: 1.0625rem; }
   .hero-logo { max-width: 17rem; }
   .intro p { font-size: 1.125rem; }

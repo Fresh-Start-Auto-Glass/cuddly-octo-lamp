@@ -15,7 +15,7 @@ const business = {
   logo: `${site.url}/assets/img/share-card-02-1200.png`,
   image: `${site.url}/assets/img/share-card-02-1200.png`,
   description:
-    "Mobile auto glass service in the north Dallas-Fort Worth metro: windshield repair, windshield replacement, in-house ADAS calibration, and door, back and mirror glass. We come to you.",
+    "Mobile auto glass service across the Dallas-Fort Worth metro: windshield repair, windshield replacement, in-house ADAS calibration, and door, back and mirror glass. We come to you.",
   // Service-area business: city and state only, no street address.
   address: {
     "@type": "PostalAddress",

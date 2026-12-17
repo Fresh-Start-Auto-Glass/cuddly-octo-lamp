@@ -28,7 +28,11 @@ export default function (eleventyConfig) {
     mainEntity: faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
-      acceptedAnswer: { "@type": "Answer", text: f.a.replaceAll("[PHONE]", phoneLabel) },
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: [f.a, ...(f.bullets || []).map((b) => `${b.label} ${b.text}`), f.after]
+          .filter(Boolean).join(" ").replaceAll("[PHONE]", phoneLabel),
+      },
     })),
   }));
 

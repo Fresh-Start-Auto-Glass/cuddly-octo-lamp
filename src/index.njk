@@ -1,41 +1,50 @@
 ---
 layout: base.njk
-seoTitle: "Mobile Windshield Repair & Replacement | DFW & Little Elm, TX"
-metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repair, windshield replacement, and in-house ADAS calibration to you across DFW. Free quotes. Call [PHONE]."
+seoTitle: "Mobile Auto Glass Repair & Replacement | DFW & Little Elm, TX"
+metaDescription: "Mobile auto glass across DFW: windshield repair and replacement, door, back, and mirror glass, plus in-house ADAS calibration. We come to you. Free quotes. Call [PHONE]."
 ---
 {% from "macros.njk" import workPair %}
 
-<section class="hero">
-  <div class="wrap hero-grid">
+<section class="hero hero-photos">
+  {# Photo strip: JD on real Fresh Start jobs (Dec 2026 screenshots; swap in JD's full-res originals when we get them). #}
+  <ul class="photo-strip" aria-label="Our technician at work">
+    {%- for p in [
+      { file: "jd-prepping-frame", alt: "Technician prepping the windshield frame on a white SUV before installing new glass" },
+      { file: "jd-setting-glass", alt: "Technician setting a new windshield with suction cups" },
+      { file: "jd-calibrating-camera", alt: "Technician adjusting a windshield camera from inside a vehicle" },
+      { file: "jd-prepping-frame-escape", alt: "Technician prepping the windshield frame on a black Ford Escape" }
+    ] %}
+    <li><img src="/assets/img/strip/{{ p.file }}-480.webp"
+             srcset="/assets/img/strip/{{ p.file }}-480.webp 480w, /assets/img/strip/{{ p.file }}-960.webp 960w"
+             sizes="(max-width: 600px) 34vw, 25vw" width="480" height="360"{% if loop.index > 3 %} loading="lazy"{% elif loop.index <= 2 %} fetchpriority="high"{% endif %} decoding="async" alt="{{ p.alt }}"></li>
+    {%- endfor %}
+  </ul>
+
+  <div class="wrap hero-body">
     <div class="hero-copy">
-      <p class="hero-kicker">Mobile auto glass, done right, right where you are</p>
-      <h1>Mobile Windshield Repair &amp; Replacement in North DFW</h1>
-      <p class="lede">Windshield repair, windshield replacement, and in-house ADAS calibration across the Dallas-Fort Worth metro. We come to your home, your work, or the roadside, so you never lose a day to a cracked windshield.</p>
+      <p class="hero-kicker">Serving Dallas-Fort Worth</p>
+      <h1>Mobile Auto Glass Repair &amp; Replacement</h1>
+      <p class="lede">Cracked windshield, rock chip, or a broken door or back window? We repair or replace it on the spot, and every install is backed by our lifetime leak warranty.</p>
       <div class="actions">
         <a class="btn btn-primary btn-lg" href="/contact/#quote">Get a free quote</a>
-        <a class="btn btn-outline btn-lg" href="{{ site.phoneHref }}">Call {{ site.phoneLabel }}</a>
+        <a class="btn btn-outline btn-lg" href="{{ site.phoneHref }}"><span class="hide-phone">Call&nbsp;</span>{{ site.phoneLabel }}</a>
       </div>
     </div>
 
-    <div class="hero-side">
-      <img class="hero-logo" src="/assets/img/logo-01-primary-640.webp"
-           srcset="/assets/img/logo-01-primary-640.webp 640w, /assets/img/logo-01-primary-1200.webp 1200w"
-           sizes="(max-width: 900px) 90vw, 480px" width="640" height="277" alt="" fetchpriority="high">
-    <div class="windshield" role="presentation">
-      <ul class="windshield-list">
-        <li><strong>We come to you</strong> Home, work, or roadside</li>
-        <li><strong>Calibration in-house</strong> Glass and ADAS in one visit</li>
-        <li><strong>Same or next day</strong> In most cases</li>
-        <li><strong>Free quotes</strong> Insurance or out of pocket</li>
-      </ul>
-    </div>
-    </div>
+    {# Callouts: a light card beside the heading on desktop (one stacked column), a light 2 x 2 band under it on phones
+       (two-line titles there). Keep the four descriptions about the same length. #}
+    <ul class="highlight-list" aria-label="Why Fresh Start">
+      <li><strong>We come <br>to you</strong> At home, work, or anywhere</li>
+      <li><strong>Same or <br>next day</strong> Depending on glass availability</li>
+      <li><strong>ADAS <br>calibration</strong> Done on site, during the same visit</li>
+      <li><strong>Free <br>quotes</strong> Insurance or out&nbsp;of&nbsp;pocket</li>
+    </ul>
   </div>
 </section>
 
 <section class="intro">
   <div class="wrap">
-    <p>A cracked windshield shouldn't wreck your week. Fresh Start Auto Glass is a fully mobile auto glass service based in Little Elm and Oak Point, serving the north and northwest DFW suburbs. We bring the shop to you, finish the job in one visit, and stand behind our work. Insured, and run by an experienced technician who treats your vehicle like his own.</p>
+    <p>A cracked windshield or broken window shouldn't wreck your week. Fresh Start Auto Glass is a fully mobile auto glass service based in Little Elm and Oak Point, serving the whole Dallas-Fort Worth metro. We bring the shop to you, finish the job in one visit, and stand behind our work. Insured, and run by an experienced technician who treats your vehicle like his own.</p>
   </div>
 </section>
 
@@ -169,12 +178,12 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
 <section class="area" aria-labelledby="area-title">
   <div class="wrap area-grid">
     <div>
-      <h2 id="area-title">Serving the north DFW metro</h2>
-      <p>We serve the north and northwest Dallas-Fort Worth metro from our home base in Little Elm and Oak Point. Not sure if you're in range? Call {{ site.phoneLabel }} and ask. If we can get to you, we will.</p>
+      <h2 id="area-title">Serving the DFW metro</h2>
+      <p>We serve the Dallas-Fort Worth metro from our home base in Little Elm and Oak Point. {{ site.tripFeeNote }} Not sure if you're in range? Call {{ site.phoneLabel }} and ask. If we can get to you, we will.</p>
       <a class="text-link" href="/service-area/">View full service area</a>
     </div>
     <ul class="city-list">
-      {%- for c in ["Little Elm", "Oak Point", "Frisco", "Denton", "The Colony", "Lewisville", "Prosper", "McKinney", "Plano", "Aubrey", "Celina", "Flower Mound", "Carrollton", "Highland Village", "Allen"] %}
+      {%- for c in ["Frisco", "McKinney", "Plano", "Denton", "Lewisville", "Little Elm", "The Colony", "Prosper", "Celina", "Flower Mound", "Allen", "Dallas", "Fort Worth", "Arlington", "Irving", "Carrollton", "Garland", "Grapevine"] %}
       {%- if c | hasCityPage %}
       <li><a href="{{ c | cityUrl }}">{{ c }}</a></li>
       {%- else %}

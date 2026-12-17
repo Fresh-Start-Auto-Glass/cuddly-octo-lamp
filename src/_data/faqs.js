@@ -46,7 +46,16 @@ export default [
   {
     // Keep in sync with the warranty on the invoice footer.
     q: "Do you offer a warranty?",
-    a: "Yes. We warrant our installation against water leaks, wind noise, and loose moldings for as long as you own the vehicle. If one of these is caused by our work, we'll fix it at no charge. All other defects in workmanship or materials are covered for one year. Moving parts on door glass installs are covered for 30 days. ADAS calibrations are warranted for 30 days: if your camera needs to be recalibrated within 30 days because of our calibration, we'll redo it at no charge. The calibration warranty covers the calibration only, not the camera or other sensor parts. The warranty doesn't cover glass broken by new impacts, stress cracks from outside causes, rust or body damage, or damage from later accidents or repairs by others. Chip repairs aren't guaranteed to be invisible. If a chip we repaired spreads while you own the vehicle, we'll credit the repair cost toward a replacement.",
+    a: "Yes. Every job is backed by our warranty:",
+    // Optional bullet list shown under the answer (also added to the FAQ structured data).
+    bullets: [
+      { label: "For as long as you own the vehicle:", text: "water leaks, wind noise, and loose moldings caused by our work are fixed at no charge." },
+      { label: "1 year:", text: "all other defects in workmanship or materials." },
+      { label: "30 days:", text: "moving parts on door glass installs." },
+      { label: "30 days on ADAS calibration:", text: "if your camera needs to be recalibrated because of our calibration, we'll redo it at no charge. This covers the calibration only, not the camera or other sensor parts." },
+      { label: "Chip repairs:", text: "if a chip we repaired spreads while you own the vehicle, we'll credit the repair cost toward a replacement. Repairs aren't guaranteed to be invisible." },
+    ],
+    after: "The warranty doesn't cover glass broken by new impacts, stress cracks from outside causes, rust or body damage, or damage from later accidents or repairs by others.",
   },
   {
     q: "Can a chip be repaired, or do I need a full replacement?",
@@ -62,6 +71,6 @@ export default [
   },
   {
     q: "What areas do you serve?",
-    a: "We serve the north and northwest Dallas-Fort Worth metro from our base in Little Elm and Oak Point, including Frisco, McKinney, Denton, Plano, Lewisville, The Colony, Prosper, Flower Mound, and many more. We also cover an extended area to the east, including Garland, Rowlett, Rockwall, and Forney, where a trip fee may apply. We'll include it in your free quote. Not sure if you're in range? Call [PHONE] and ask.",
+    a: "We serve the whole Dallas-Fort Worth metro from our base in Little Elm and Oak Point, including Frisco, McKinney, Plano, Denton, Lewisville, Dallas, Irving, Fort Worth, Arlington, Garland, and many more. A trip fee may apply if you're more than about an hour's drive from Little Elm. We'll include it in your free quote. Not sure if you're in range? Call [PHONE] and ask.",
   },
 ];

@@ -2,12 +2,12 @@
 layout: base.njk
 permalink: /service-area/
 navTitle: Service area
-seoTitle: "Service Area | Mobile Auto Glass Across North DFW, TX"
-metaDescription: "Fresh Start Auto Glass serves Little Elm, Frisco, McKinney, Denton, Plano & the north DFW metro. We come to you. Free quotes. Call [PHONE]."
+seoTitle: "Service Area | Mobile Auto Glass Across Dallas-Fort Worth, TX"
+metaDescription: "Fresh Start Auto Glass serves Little Elm, Frisco, McKinney, Denton, Plano, Dallas, Fort Worth & the whole DFW metro. We come to you. Free quotes. Call [PHONE]."
 ---
 {% from "macros.njk" import pageHeader, closingCta %}
 
-{{ pageHeader("Mobile Auto Glass Across the North DFW Metro", "We're a fully mobile service, which means our \"location\" is wherever you are. Based in Little Elm and Oak Point, we cover the north and northwest Dallas-Fort Worth suburbs, coming to your home, your workplace, or the roadside. Don't see your city? Call " + site.phoneLabel + ". If you're nearby, there's a good chance we can still get to you.") }}
+{{ pageHeader("Mobile Auto Glass Across the DFW Metro", "We're a fully mobile service, which means our \"location\" is wherever you are. Based in Little Elm and Oak Point, we cover the Dallas-Fort Worth metro, coming to your home, your workplace, or the roadside. " + site.tripFeeNote + " Don't see your city? Call " + site.phoneLabel + ". There's a good chance we can still get to you.") }}
 
 <div class="wrap area-groups">
   {%- for g in site.serviceArea %}
@@ -42,4 +42,4 @@ metaDescription: "Fresh Start Auto Glass serves Little Elm, Frisco, McKinney, De
   </div>
 </section>
 
-{{ closingCta(site, "We'll Come to You", "Wherever you are in the north DFW metro, Fresh Start Auto Glass can bring professional windshield and auto glass service to your door. Get your free quote today.") }}
+{{ closingCta(site, "We'll Come to You", "Wherever you are in the DFW metro, Fresh Start Auto Glass can bring professional windshield and auto glass service to your door. Get your free quote today.") }}

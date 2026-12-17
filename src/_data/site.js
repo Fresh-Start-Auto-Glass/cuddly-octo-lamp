@@ -39,22 +39,32 @@ export default {
 
   // Priority cities with their own landing pages live in cities.js.
 
+  // Trip-fee rule (Louis, Dec 2026): anything within about an hour of Little Elm is regular service;
+  // farther than that, a trip fee may apply. No amount is shown on the site.
+  tripFeeNote: "A trip fee may apply if you're more than about an hour's drive from Little Elm. We'll include it in your free quote.",
+
   serviceArea: [
     { group: "Our home base", cities: ["Little Elm", "Oak Point"] },
     {
       group: "Denton County",
       cities: ["Frisco", "Denton", "The Colony", "Lewisville", "Aubrey", "Flower Mound", "Argyle", "Highland Village",
-        "Corinth", "Lake Dallas", "Providence Village", "Pilot Point", "Sanger", "Northlake", "Lantana"],
+        "Corinth", "Lake Dallas", "Providence Village", "Pilot Point", "Sanger", "Northlake", "Lantana", "Trophy Club"],
     },
-    { group: "Collin County", cities: ["McKinney", "Plano", "Prosper", "Celina", "Allen", "Melissa", "Anna"] },
-    { group: "Southern Denton and Tarrant edge", cities: ["Roanoke", "Trophy Club"] },
-    { group: "Northwest Dallas County", cities: ["Carrollton", "Coppell", "Addison"] },
-    // Extended area to the east. A trip fee may apply; no amount is shown on the site.
     {
-      group: "Extended service area",
-      note: "A trip fee may apply. We'll include it in your free quote.",
-      cities: ["Wylie", "Murphy", "Sachse", "Richardson", "Garland", "Rowlett", "Mesquite", "Sunnyvale", "Rockwall", "Heath", "Forney"],
+      group: "Collin County",
+      cities: ["McKinney", "Plano", "Prosper", "Celina", "Allen", "Wylie", "Murphy", "Fairview", "Lucas", "Melissa", "Anna", "Princeton"],
     },
+    {
+      group: "Dallas County",
+      cities: ["Dallas", "Irving", "Carrollton", "Coppell", "Addison", "Farmers Branch", "Richardson", "Garland", "Sachse", "Rowlett",
+        "Mesquite", "Sunnyvale", "Grand Prairie", "Cedar Hill", "DeSoto", "Duncanville", "Lancaster"],
+    },
+    {
+      group: "Tarrant County",
+      cities: ["Fort Worth", "Arlington", "Grapevine", "Southlake", "Colleyville", "Keller", "Roanoke", "Euless", "Bedford", "Hurst",
+        "North Richland Hills", "Haltom City", "Mansfield"],
+    },
+    { group: "Rockwall and Kaufman Counties", cities: ["Rockwall", "Heath", "Forney"] },
   ],
 
   nav: [
