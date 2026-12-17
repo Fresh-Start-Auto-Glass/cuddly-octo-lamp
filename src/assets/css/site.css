@@ -169,7 +169,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-photos .hero-kicker { margin-bottom: 0.5rem; }
 .hero-photos .actions { margin-top: 1.5rem; }
 .hero-body { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
-.highlight-list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: 14px; background: var(--mist); }
+.highlight-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; grid-auto-flow: column; gap: 1.75rem 1.5rem; padding: clamp(1.5rem, 2.5vw, 2.25rem); border-radius: 14px; background: var(--mist); }
 .highlight-list li { display: grid; align-content: start; gap: 0.4rem; font-size: 0.95rem; line-height: 1.4; color: var(--muted); padding-left: 0.9rem; border-left: 3px solid var(--blue); }
 .highlight-list strong { font-size: clamp(1.15rem, 0.8rem + 0.6vw, 1.35rem); line-height: 1.15; font-weight: 800; color: var(--charcoal); }
 
@@ -441,7 +441,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .mobile-actions { display: none; }
 @media (max-width: 700px) {
   /* The floating Call / Free quote bar covers these on phones, so the hero buttons are hidden. */
-  .hero-photos .actions { display: none; }
   .mobile-actions {
     display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
@@ -486,6 +485,10 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid, .check-group { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
+  /* Home hero: Free quote and Call side by side; the number is in the sticky bar anyway. */
+  .hero-photos .actions { flex-wrap: nowrap; margin-top: 1.25rem; }
+  .hero-photos .actions .btn { width: auto; flex: 1 1 0; padding-inline: 0.75rem; }
+  .hide-phone { display: none; }
   .lede { font-size: 1.0625rem; }
   .hero-logo { max-width: 17rem; }
   .intro p { font-size: 1.125rem; }
