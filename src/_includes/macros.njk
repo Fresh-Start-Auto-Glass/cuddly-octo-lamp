@@ -1,6 +1,7 @@
 {# Reusable page pieces. Import with: {% from "macros.njk" import pageHeader, closingCta %} #}
 
-{# photo (optional): { src: "/assets/img/name", alt: "..." }, using name-480.webp and name-960.webp (4:3, cropped to fill). #}
+{# photo (optional): { src: "/assets/img/name", alt: "...", focus: "60% 90%", focusPhone: "50% 40%" (optional focus points) },
+   using name-480.webp and name-960.webp (4:3, cropped to fill). #}
 {% macro pageHeader(title, intro, photo) %}
 <section class="page-header{% if photo %} page-header-photo{% endif %}">
   <div class="wrap">
@@ -13,7 +14,7 @@
     {%- if photo %}
     <img class="page-header-img" src="{{ photo.src }}-960.webp"
          srcset="{{ photo.src }}-480.webp 480w, {{ photo.src }}-960.webp 960w"
-         sizes="(max-width: 900px) 100vw, 480px" width="960" height="720" fetchpriority="high" decoding="async"
+         sizes="(max-width: 900px) 100vw, 480px" width="960" height="720" fetchpriority="high" decoding="async"{% if photo.focus %} style="--focus: {{ photo.focus }}; --focus-phone: {{ photo.focusPhone or photo.focus }}"{% endif %}
          alt="{{ photo.alt }}">
     {%- endif %}
   </div>
