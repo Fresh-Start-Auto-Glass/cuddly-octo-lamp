@@ -485,9 +485,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .service-list, .why-list, .step-list, .form-grid, .city-services, .work-grid, .check-group { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .actions .btn { width: 100%; }
-  /* Home hero: Free quote and Call side by side; the number is in the sticky bar anyway. */
-  .hero-photos .actions { flex-wrap: nowrap; margin-top: 1.25rem; }
-  .hero-photos .actions .btn { width: auto; flex: 1 1 0; padding-inline: 0.75rem; }
+  /* Home hero: Free quote and the phone number side by side; they stack on very narrow phones. */
+  .hero-photos .actions { margin-top: 1.25rem; gap: 0.6rem; }
+  .hero-photos .actions .btn { width: auto; flex: 1 1 auto; padding-inline: 0.6rem; }
   .hide-phone { display: none; }
   .lede { font-size: 1.0625rem; }
   .hero-logo { max-width: 17rem; }
