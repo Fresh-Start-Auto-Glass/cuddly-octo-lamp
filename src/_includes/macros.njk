@@ -1,6 +1,6 @@
 {# Reusable page pieces. Import with: {% from "macros.njk" import pageHeader, closingCta %} #}
 
-{# photo (optional): { src: "/assets/img/strip/name", alt: "..." }, using name-480.webp and name-960.webp (4:3). #}
+{# photo (optional): { src: "/assets/img/name", alt: "..." }, using name-480.webp and name-960.webp (4:3, cropped to fill). #}
 {% macro pageHeader(title, intro, photo) %}
 <section class="page-header{% if photo %} page-header-photo{% endif %}">
   <div class="wrap">
