@@ -440,15 +440,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Phone quick-action bar (only on small screens) */
 .mobile-actions { display: none; }
 @media (max-width: 700px) {
-  /* The floating Call / Free quote bar covers these on phones, so the hero buttons are hidden. */
+  /* Floating phone number / Free quote bar, pinned to the bottom on phones. */
   .mobile-actions {
-    display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
     padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
     background: rgba(255,255,255,0.97); border-top: 1px solid var(--line);
     box-shadow: 0 -6px 18px rgba(0,0,0,0.08);
   }
-  .mobile-actions .btn { width: 100%; }
+  .mobile-actions .btn { width: 100%; padding-inline: 0.5rem; white-space: nowrap; }
   body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
 }
 
