@@ -470,9 +470,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .highlight-list { grid-template-columns: 1fr 1fr; margin: clamp(1.75rem, 5vw, 2.5rem) calc(-1 * var(--gutter)) 0; padding: 1.5rem var(--gutter); background: var(--mist); border: 0; border-bottom: 1px solid var(--line); border-radius: 0; gap: 1.25rem 1.5rem; }
   .highlight-list li { color: var(--muted); }
   .highlight-list strong { color: var(--charcoal); }
-  .page-header-photo { padding-bottom: 0; }
+  /* Phones: the photo sits on top, edge to edge, above the headline. */
+  .page-header-photo { padding-top: 0; }
+  .page-header-photo .wrap { display: flex; flex-direction: column; }
   .page-header-photo .page-header-copy { max-width: none; padding-right: 0; }
-  .page-header-img { position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-position: var(--focus-phone, 50% 80%); margin: 2rem calc(-1 * var(--gutter)) 0; }
+  .page-header-img { position: static; width: calc(100% + 2 * var(--gutter)); max-width: none; height: auto; aspect-ratio: 16 / 9; object-position: var(--focus-phone, 50% 80%); order: -1; margin: 0 calc(-1 * var(--gutter)) 2rem; }
   .hero-grid, .adas-grid, .area-grid, .pay-inner, .row, .area-group, .faq-item, .contact-grid { grid-template-columns: 1fr; }
   .point-list { grid-template-columns: 1fr; }
   .service-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
