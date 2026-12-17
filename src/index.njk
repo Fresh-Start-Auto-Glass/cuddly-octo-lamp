@@ -1,7 +1,7 @@
 ---
 layout: base.njk
-seoTitle: "Mobile Windshield Repair & Replacement | DFW & Little Elm, TX"
-metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repair, windshield replacement, and in-house ADAS calibration to you across DFW. Free quotes. Call [PHONE]."
+seoTitle: "Mobile Auto Glass Repair & Replacement | DFW & Little Elm, TX"
+metaDescription: "Mobile auto glass across DFW: windshield repair and replacement, door, back, and mirror glass, plus in-house ADAS calibration. We come to you. Free quotes. Call [PHONE]."
 ---
 {% from "macros.njk" import workPair %}
 
@@ -9,10 +9,10 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
   {# Photo strip: JD on real Fresh Start jobs (Dec 2026 screenshots; swap in JD's full-res originals when we get them). #}
   <ul class="photo-strip" aria-label="Our technician at work">
     {%- for p in [
+      { file: "jd-prepping-frame", alt: "Technician prepping the windshield frame on a white SUV before installing new glass" },
       { file: "jd-setting-glass", alt: "Technician setting a new windshield with suction cups" },
       { file: "jd-calibrating-camera", alt: "Technician adjusting a windshield camera from inside a vehicle" },
-      { file: "jd-at-customer-car", alt: "Technician working on a customer's SUV with the Fresh Start work truck behind him" },
-      { file: "jd-shirt-logo", alt: "Technician in a Fresh Start Auto Glass shirt working on a white SUV" }
+      { file: "jd-prepping-frame-escape", alt: "Technician prepping the windshield frame on a black Ford Escape" }
     ] %}
     <li><img src="/assets/img/strip/{{ p.file }}-480.webp"
              srcset="/assets/img/strip/{{ p.file }}-480.webp 480w, /assets/img/strip/{{ p.file }}-960.webp 960w"
@@ -21,8 +21,8 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
   </ul>
 
   <div class="wrap hero-copy">
-    <h1>Windshield Repair &amp; Replacement in DFW</h1>
-    <p class="lede">Mobile auto glass with in-house ADAS calibration. We come to your home or work, usually same or next day.</p>
+    <h1>Mobile Auto Glass Repair &amp; Replacement in DFW</h1>
+    <p class="lede">Windshields, door glass, back glass, and mirrors, plus in-house ADAS calibration. We come to your home or work, usually same or next day.</p>
     <div class="actions">
       <a class="btn btn-primary btn-lg" href="/contact/#quote">Get a free quote</a>
       <a class="btn btn-outline btn-lg" href="{{ site.phoneHref }}">Call {{ site.phoneLabel }}</a>
@@ -42,7 +42,7 @@ metaDescription: "Fresh Start Auto Glass brings mobile windshield and chip repai
 
 <section class="intro">
   <div class="wrap">
-    <p>A cracked windshield shouldn't wreck your week. Fresh Start Auto Glass is a fully mobile auto glass service based in Little Elm and Oak Point, serving the whole Dallas-Fort Worth metro. We bring the shop to you, finish the job in one visit, and stand behind our work. Insured, and run by an experienced technician who treats your vehicle like his own.</p>
+    <p>A cracked windshield or broken window shouldn't wreck your week. Fresh Start Auto Glass is a fully mobile auto glass service based in Little Elm and Oak Point, serving the whole Dallas-Fort Worth metro. We bring the shop to you, finish the job in one visit, and stand behind our work. Insured, and run by an experienced technician who treats your vehicle like his own.</p>
   </div>
 </section>
 

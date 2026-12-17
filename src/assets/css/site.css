@@ -439,6 +439,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 /* Phone quick-action bar (only on small screens) */
 .mobile-actions { display: none; }
 @media (max-width: 700px) {
+  /* The floating Call / Free quote bar covers these on phones, so the hero buttons are hidden. */
+  .hero-photos .actions { display: none; }
   .mobile-actions {
     display: grid; grid-template-columns: 1fr 1.4fr; gap: 0.6rem;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
@@ -466,13 +468,11 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .tech-photo { max-width: 26rem; }
 }
 @media (max-width: 600px) {
-  /* Phone: 3 photos in the strip, buttons side by side, highlights 2 x 2, so the first screen shows photos, heading and both buttons. */
+  /* Phone: 3 photos in the strip and highlights 2 x 2, so the first screen shows photos, heading and the blue banner. */
   .photo-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 1.25rem; }
   .photo-strip li:nth-child(n+4) { display: none; }
   .photo-strip img { height: 8.5rem; }
   .hero-photos .lede { font-size: 1.05rem; }
-  .hero-photos .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1.25rem; }
-  .hero-photos .actions .btn { width: 100%; padding-inline: 0.5rem; font-size: 1rem; }
   .highlight-list { grid-template-columns: 1fr 1fr; }
   .highlight-list strong { font-size: 1rem; }
   .brand img { width: 170px; }
